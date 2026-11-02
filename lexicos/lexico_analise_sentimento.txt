@@ -1,0 +1,17 @@
+Palavras positivas:
+bom: 1
+ótimo: 2
+excelente: 3
+perfeito: 3
+
+Palavras negativas:
+mau: -1
+péssimo: -2
+horrível: -3
+execrável: -3
+
+Palavras de negação:
+não
+nunca
+jamais
+nem
