@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-ISCTE-IUL | Licenciatura em TDIA
+ISCTE-Sintra - Licenciatura em TDIA 1º Ano
 Fundamentos de Programação - Projeto Final
-Módulo: src/main.py
 """
 
 from gestor import listar_textos, obter_texto_por_id
