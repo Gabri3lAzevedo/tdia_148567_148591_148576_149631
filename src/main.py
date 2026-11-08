@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 ISCTE-Sintra - Licenciatura em TDIA 1º Ano
 Fundamentos de Programação - Projeto Final
