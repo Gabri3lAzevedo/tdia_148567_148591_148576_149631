@@ -83,8 +83,8 @@ class AnaliseSentimento:
         for palavra in self.__palavras_negacao:
             negacoes_norm.append(normalizar_texto(palavra))
 
-        simbolos_quebra = ",.;!?:"
-        conjuncoes_quebra = ["mas", "porem", "contudo", "todavia"]
+        simbolos_quebra = ",.;!?:…"
+        conjuncoes_quebra = ["mas", "porém", "porem", "contudo", "todavia"]
 
         pontuacao_total = 0
         # Matriz 2D onde cada linha guarda: [palavra, valor_final, foi_invertida]
@@ -111,11 +111,11 @@ class AnaliseSentimento:
                     contador_negacoes = 0
                     continue
 
-                palavra_norm = normalizar_texto(palavra)
-
-                if palavra_norm in conjuncoes_quebra:
+                if palavra.lower() in conjuncoes_quebra:
                     contador_negacoes = 0
                     continue
+
+                palavra_norm = normalizar_texto(palavra)
 
                 if palavra_norm in negacoes_norm:
                     contador_negacoes += 1
