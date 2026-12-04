@@ -13,3 +13,4 @@ def normalizar_texto(texto):
         if unicodedata.category(caractere) != "Mn":
             caracteres_limpos.append(caractere)
     return "".join(caracteres_limpos)
+# teste

@@ -1,37 +1,48 @@
-def submenu_processar_texto(texto):
-    id_texto = texto[0]
-    ficheiro = texto[1]
-    titulo = texto[2]
-    corpo = texto[3]
+class Texto:
+    """Representa um documento textual carregado a partir da pasta textos/."""
 
-    while True:
-        print("\n" + "=" * 45)
-        print("GESTOR DE CONTEUDOS TEXTUAIS")
-        print(f"Texto: {id_texto} | {ficheiro} | {titulo}")
-        print("=" * 45)
-        print("1) Visualizar corpo")
-        print("2) Ver tamanho do corpo")
-        print("3) Listar palavras proibidas no texto")
-        print("4) Realizar analise de sentimento")
-        print("5) Criar relatorio completo")
-        print("6) Voltar ao menu inicial")
-        print("-" * 45)
+    def __init__(self, id_texto, nome_ficheiro, titulo, corpo):
+        self.__id = id_texto
+        self.__nome_ficheiro = nome_ficheiro
+        self.__titulo = titulo
+        self.__corpo = corpo
+        self.__tamanho = len(corpo)
 
-        opcao = input("Escolha uma opcao: ").strip()
+    def __str__(self):
+        return f"{self.__id} | {self.__nome_ficheiro} | {self.__titulo}"
 
-        if opcao == "1":
-            print("\n--- Corpo do Texto ---")
-            print(corpo)
-        elif opcao == "2":
-            print(f"\nTamanho do corpo: {len(corpo)} caracteres.")
-        elif opcao == "3":
-            print("\n[Funcionalidade em desenvolvimento: Deteccao de palavras proibidas]")
-        elif opcao == "4":
-            print("\n[Funcionalidade em desenvolvimento: Analise de sentimento RF9]")
-        elif opcao == "5":
-            print("\n[Funcionalidade em desenvolvimento: Gravacao de relatorio]")
-        elif opcao == "6":
-            print("\nA regressar ao menu inicial...")
-            break
-        else:
-            print("\nOpcao invalida! Escolha um numero entre 1 e 6.")
+    # --- Getters ---
+    def get_id(self):
+        return self.__id
+
+    def get_nome_ficheiro(self):
+        return self.__nome_ficheiro
+
+    def get_titulo(self):
+        return self.__titulo
+
+    def get_corpo(self):
+        return self.__corpo
+
+    def get_tamanho(self):
+        """Propriedade apenas de leitura: e sempre calculada a partir do corpo."""
+        return self.__tamanho
+
+    # --- Setters ---
+    def set_id(self, id_texto):
+        self.__id = id_texto
+
+    def set_nome_ficheiro(self, nome_ficheiro):
+        self.__nome_ficheiro = nome_ficheiro
+
+    def set_titulo(self, titulo):
+        self.__titulo = titulo
+
+    def set_corpo(self, corpo):
+        self.__corpo = corpo
+        self.__tamanho = len(corpo)
+
+    # --- Metodo auxiliar ---
+    def obter_texto_completo(self):
+        """Devolve titulo e corpo juntos para pesquisas e analises."""
+        return f"{self.__titulo}\n{self.__corpo}"
