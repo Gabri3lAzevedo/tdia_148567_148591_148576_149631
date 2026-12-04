@@ -1,15 +1,97 @@
 Palavras positivas:
 bom: 1
-otimo: 2
+boa: 1
+bons: 1
+boas: 1
+útil: 1
+úteis: 1
+claro: 1
+clara: 1
+agradável: 1
+interessante: 1
+rápido: 1
+rápida: 1
+eficaz: 1
+gosto: 1
+positivo: 1
+positiva: 1
+seguro: 1
+segura: 1
+ótimo: 2
+ótima: 2
+ótimos: 2
+ótimas: 2
+intuitivo: 2
+intuitiva: 2
+eficiente: 2
+eficientes: 2
+recomendado: 2
+recomendada: 2
+satisfeito: 2
+satisfeita: 2
+feliz: 2
+felizes: 2
 excelente: 3
+excelentes: 3
 perfeito: 3
+perfeita: 3
+excecional: 3
+fantástico: 3
+fantástica: 3
+maravilhoso: 3
+maravilhosa: 3
+incrível: 3
+espetacular: 3
+brilhante: 3
 
 Palavras negativas:
 mau: -1
-pessimo: -2
-horrivel: -3
+má: -1
+maus: -1
+más: -1
+fraco: -1
+fraca: -1
+lento: -1
+lenta: -1
+confuso: -1
+confusa: -1
+difícil: -1
+chato: -1
+chata: -1
+triste: -1
+problema: -1
+problemas: -1
+erro: -1
+erros: -1
+falha: -1
+falhas: -1
+péssimo: -2
+péssima: -2
+péssimos: -2
+péssimas: -2
+terrível: -2
+terríveis: -2
+desagradável: -2
+inaceitável: -2
+frustrante: -2
+dececionante: -2
+inútil: -2
+inúteis: -2
+pior: -2
+horrível: -3
+horríveis: -3
+execrável: -3
+odioso: -3
+odiosa: -3
+catastrófico: -3
+catastrófica: -3
+desastroso: -3
+desastrosa: -3
+detestável: -3
 
-Palavras de negacao:
-nao
+Palavras de negação:
+não
 nunca
 jamais
+nem
+tampouco
