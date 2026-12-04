@@ -1,56 +1,70 @@
-"""
-ISCTE-Sintra - Licenciatura em TDIA 1º Ano
-Fundamentos de Programação - Projeto Final
-"""
+from gestor import Gestor
 
-from gestor import listar_textos, obter_texto_por_id
-from texto import submenu_processar_texto
 
-def menu_principal():
-    while True:
-        print("\n" + "=" * 45)
-        print("GESTOR DE CONTEUDOS TEXTUAIS")
-        print("=" * 45)
+class Main:
+    """Controla o fluxo principal da aplicacao e os menus em consola."""
+
+    def __init__(self):
+        self.__gestor = Gestor()
+
+    def __str__(self):
+        return f"Gestor de Conteúdos Textuais ({self.__gestor})"
+
+    def get_gestor(self):
+        return self.__gestor
+
+    def set_gestor(self, gestor):
+        self.__gestor = gestor
+
+    def mostrar_menu_principal(self):
+        print("\n" + "=" * 50)
+        print("GESTOR DE CONTEÚDOS TEXTUAIS")
+        print("=" * 50)
         print("1) Listar textos")
         print("2) Pesquisar textos por palavra-chave")
         print("3) Processar texto")
         print("4) Listar palavras proibidas")
         print("5) Adicionar palavra proibida")
         print("6) Apagar palavra proibida")
+        print("7) Editar palavra proibida")
         print("0) Sair")
-        print("-" * 45)
+        print("-" * 50)
 
-        opcao = input("Escolha uma opcao: ").strip()
+    def executar(self):
+        if not self.__gestor.carregar_dados():
+            print("Não foram encontrados textos válidos na pasta \"textos/\". A encerrar.")
+            return
 
-        if opcao == "1":
-            listar_textos()
-        elif opcao == "2":
-            termo = input("Introduza a palavra-chave a pesquisar: ").strip()
-            print(f"\n[Funcionalidade em desenvolvimento: Pesquisa por \"{termo}\"]")
-        elif opcao == "3":
-            entrada_id = input("Introduza o ID do texto a processar: ").strip()
+        while True:
             try:
-                id_num = int(entrada_id)
-                texto_encontrado = obter_texto_por_id(id_num)
-                if texto_encontrado is not None:
-                    submenu_processar_texto(texto_encontrado)
+                self.mostrar_menu_principal()
+                opcao = input("Escolha uma opção: ").strip()
+
+                if opcao == "1":
+                    self.__gestor.listar_textos()
+                elif opcao == "2":
+                    self.__gestor.pesquisar_textos()
+                elif opcao == "3":
+                    self.__gestor.processar_texto()
+                elif opcao == "4":
+                    self.__gestor.listar_palavras_proibidas()
+                elif opcao == "5":
+                    self.__gestor.adicionar_palavra_proibida()
+                elif opcao == "6":
+                    self.__gestor.apagar_palavra_proibida()
+                elif opcao == "7":
+                    self.__gestor.editar_palavras_proibidas()
+                elif opcao == "0":
+                    print("\nA encerrar a plataforma. Bom trabalho!")
+                    break
                 else:
-                    print(f"\nErro: Nao existe nenhum texto com o ID {id_num}.")
-            except ValueError:
-                print("\nErro: Deve introduzir um numero inteiro valido para o ID.")
-        elif opcao == "4":
-            print("\n[Funcionalidade em desenvolvimento: Listagem do lexico de palavras proibidas]")
-        elif opcao == "5":
-            palavra = input("Palavra a adicionar: ").strip()
-            print(f"\n[Funcionalidade em desenvolvimento: Inserir \"{palavra}\"]")
-        elif opcao == "6":
-            palavra = input("Palavra a remover: ").strip()
-            print(f"\n[Funcionalidade em desenvolvimento: Remover \"{palavra}\"]")
-        elif opcao == "0":
-            print("\nA encerrar a plataforma. Bom trabalho!")
-            break
-        else:
-            print("\nOpcao invalida! Escolha um numero entre 0 e 6.")
+                    print("\nOpção inválida! Escolha um número entre 0 e 7.")
+
+            except (KeyboardInterrupt, EOFError):
+                print("\n\nInterrupção detetada. A encerrar a plataforma de forma segura.")
+                break
+
 
 if __name__ == "__main__":
-    menu_principal()
+    app = Main()
+    app.executar()
