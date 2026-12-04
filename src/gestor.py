@@ -407,6 +407,7 @@ class Gestor:
         if palavra_antiga == "":
             print("\nErro: A palavra não pode estar vazia.")
             return
+
         palavra_nova = input("Introduza a nova palavra: ").strip()
 
         sucesso, mensagem = self.__lexico_palavras_proibidas.editar_palavra(
